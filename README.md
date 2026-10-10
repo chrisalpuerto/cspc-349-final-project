@@ -4,6 +4,21 @@ StudySync is a personal and collaborative study-planning web application. It is 
 
 The project proposal and team information are available in [CPSC 349 - Team and Proposal.pdf](docs/CPSC%20349%20-%20Team%20and%20Proposal.pdf).
 
+Run HTML shortcut:
+1. Install dependencies
+```
+npm install
+```
+2. Run npm html shortcut scripts (starts HTML server and opens up landing page)
+```
+npm run html
+```
+this function runs:
+```
+http-server . -p 8000 -o /landing-page.html
+```
+which is in the package.json scripts section.
+
 ## Phase 1: HTML and CSS Pages
 
 For the first milestone, the main goal is to create the planned pages and their layouts using HTML and CSS. The pages do not need to have complete application functionality yet. This phase should focus on page structure, navigation, styling, and a consistent responsive design.
