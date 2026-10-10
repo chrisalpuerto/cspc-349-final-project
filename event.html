@@ -8,34 +8,61 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+    <input type="checkbox" id="dark-mode-toggle">
+
     <header class="site-header">
         <h1>StudySync</h1>
         <nav>
             <a href="index.html">Home</a>
             <a href="calendar.html">Calendar</a>
+            <label for="dark-mode-toggle" class="theme-button">
+                Dark Mode
+            </label>
         </nav>
     </header>
 
     <main class="event-details">
-        <a href="calendar.html">Back to Calendar</a>
+        <a href="calendar.html" class="back-link">Back to Calendar</a>
 
         <article class="event-card">
+
+            <span class="event-category">
+                Assignment
+            </span>
+
             <h2>CPSC 349 Project Milestone</h2>
 
-            <p><strong>Course:</strong> CPSC 349</p>
-            <p><strong>Date:</strong> October 8, 2026</p>
-            <p><strong>Time:</strong> 11:59 PM</p>
-            <p><strong>Type:</strong> Assignment</p>
+            <p class="event-subtitle">
+                Front End Web Development
+            </p>
+
+            <hr>
+
+            <div class="event-info">
+                <p><strong>Course:</strong> CPSC 349</p>
+                <p><strong>Date:</strong> October 8, 2026</p>
+                <p><strong>Time:</strong> 11:59 PM</p>
+                <p><strong>Type:</strong> Assignment</p>
+            </div>
+
+            <hr>
 
             <h3>Description</h3>
             <p>
                 Complete HTML and CSS layout
-                for StudySync project.
+                for StudySync project calendar
+                and event management pages.
             </p>
 
-            <a href="edit-event.html" class="button">
-                Edit Event
-            </a>
+            <div class="event-actions">
+                <a href="edit-event.html" class="button">
+                    Edit Event
+                </a>
+                <a href="calendar.html" class="cancel-button">
+                    Return to Calendar
+                </a>
+            </div>
         </article>
     </main>
 </body>
