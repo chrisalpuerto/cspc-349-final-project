@@ -1,0 +1,35 @@
+{
+  "name": "cpsc-349-final-project",
+  "version": "1.0.0",
+  "description": "StudySync is a personal and collaborative study-planning web application. It is intended to help students organize assignments, exams, deadlines, study sessions, and academic goals in one place.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "html": "http-server . -p 8000 -o /landing-page.html",
+    "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
+    "lint:html": "htmlhint \"**/*.html\" --ignore \"**/node_modules/**\"",
+    "lint:css": "stylelint \"**/*.css\"",
+    "lint:js": "eslint ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrisalpuerto/cspc-349-final-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/chrisalpuerto/cspc-349-final-project/issues"
+  },
+  "homepage": "https://github.com/chrisalpuerto/cspc-349-final-project#readme",
+  "devDependencies": {
+    "eslint": "^10.12.0",
+    "htmlhint": "^1.9.2",
+    "http-server": "^14.1.1",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0"
+  }
+}
