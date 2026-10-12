@@ -107,7 +107,12 @@
 
         </section>
     </main>
-    <script src="js/theme.js"></script>
+    <script>
+        const themeScript = document.createElement("script");
+        themeScript.src = "js/theme.js";
+        themeScript.onerror = () => themeScript.remove();
+        document.body.appendChild(themeScript);
+    </script>
 
     </body>
     </html>
