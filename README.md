@@ -4,6 +4,25 @@ StudySync is a personal and collaborative study-planning web application. It is 
 
 The project proposal and team information are available in [CPSC 349 - Team and Proposal.pdf](docs/CPSC%20349%20-%20Team%20and%20Proposal.pdf).
 
+## Phase 2: React Client
+
+The `client` folder contains the React and JavaScript application.
+
+Run it from the client folder:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Or run it from the project root using the root development script:
+
+```bash
+npm install
+npm run dev
+```
+
 Run HTML shortcut:
 1. Install dependencies
 ```

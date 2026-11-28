@@ -7,6 +7,7 @@
     "doc": "docs"
   },
   "scripts": {
+    "dev": "concurrently \"cd client && npm run dev\"",
     "html": "http-server . -p 8000 -o /landing-page.html",
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
     "lint:html": "htmlhint \"**/*.html\" --ignore \"**/node_modules/**\"",
@@ -31,5 +32,8 @@
     "http-server": "^14.1.1",
     "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0"
+  },
+  "dependencies": {
+    "concurrently": "^10.0.7"
   }
 }
