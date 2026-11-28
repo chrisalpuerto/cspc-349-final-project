@@ -14,8 +14,8 @@ function App() {
         <Route index element={<HomePage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="calendar" element={<CalendarPage />} />
-        <Route path="event" element={<EventPage />} />
-        <Route path="event/edit" element={<EditEventPage />} />
+        <Route path="event/:id" element={<EventPage />} />
+        <Route path="event/:id/edit" element={<EditEventPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

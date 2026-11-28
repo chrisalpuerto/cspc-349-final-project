@@ -1,10 +1,23 @@
 import EventFields from './EventFields.jsx'
 import Modal from './Modal.jsx'
+import { addEvent } from '../utils/eventStorage.js'
 
 function AddEventModal({ open, onClose, onSave }) {
   const handleSubmit = (event) => {
     event.preventDefault()
-    onSave()
+    const formData = new FormData(event.currentTarget)
+    const eventData = {
+      title: formData.get('title'),
+      course: formData.get('course'),
+      type: formData.get("type"),
+      date: formData.get("date"),
+      time: formData.get("time"),
+      description: formData.get("description")
+    }
+
+    const newEvent = addEvent(eventData)
+    
+    onSave(newEvent)
   }
 
   return (
