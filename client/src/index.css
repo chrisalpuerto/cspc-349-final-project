@@ -1,12 +1,204 @@
+/*
+ * Design tokens.
+ * Every color, radius, shadow, and type value in the app comes from here.
+ * Components in App.css only reference these variables.
+ */
 :root {
-  font-family: Arial, sans-serif;
-  color: #253047;
-  background-color: #f5f7fb;
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #fff;
+  --page: #fafafa;
+  --subtle: #f6f6f7;
+  --subtle-2: #fafafa;
+  --hover: #f2f2f3;
+  --topbar-bg: rgb(255 255 255 / 85%);
+  --input-glass: oklch(55% 0 0deg / 4%);
+
+  /* Lines */
+  --border: #ededee;
+  --border-strong: #e3e3e5;
+  --border-focus: #c4c4c8;
+
+  /* Text */
+  --text: #18181b;
+  --muted: #6c6c74;
+  --faint: #a0a0a8;
+
+  /* Primary action (near-black) */
+  --primary: #18181b;
+  --primary-hover: #000;
+  --on-primary: #fff;
+
+  /* Brand mark */
+  --mark-from: #2b2b30;
+  --mark-to: #18181b;
+  --mark-glyph: #fff;
+  --mark-highlight: rgb(255 255 255 / 12%);
+
+  /* Semantic status: strong + soft-bg pairs (hues match the original palette) */
+  --green: oklch(55% 0.13 152deg);
+  --green-bg: oklch(96.5% 0.03 152deg);
+  --amber: oklch(56% 0.12 66deg);
+  --amber-bg: oklch(96.5% 0.04 78deg);
+  --blue: oklch(53% 0.15 266deg);
+  --blue-bg: oklch(96.5% 0.03 266deg);
+  --red: oklch(55% 0.17 25deg);
+  --red-bg: oklch(96.5% 0.03 25deg);
+
+  /* Single accent: the original StudySync blue */
+  --accent: oklch(56% 0.17 266deg);
+  --accent-strong: oklch(49% 0.18 266deg);
+  --accent-tint: oklch(56% 0.17 266deg / 8%);
+  --accent-border: oklch(68% 0.14 266deg / 60%);
+  --accent-ring: oklch(56% 0.17 266deg / 8%);
+  --accent-glow: oklch(56% 0.17 266deg / 5%);
+
+  /* Focus halo */
+  --ring: rgb(24 24 27 / 5%);
+
+  /* Overlay + toast */
+  --overlay: rgb(24 24 27 / 32%);
+  --overlay-blur: 3px;
+  --toast-bg: #18181b;
+  --toast-text: #fff;
+
+  /* Motion */
+  --dur-press: 40ms;
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-toast: 200ms;
+  --dur-entrance: 700ms;
+  --ease: ease;
+  --ease-pop: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-entrance: cubic-bezier(0.16, 0.8, 0.3, 1);
+
+  /* Shape */
+  --radius-glyph: 2px;
+  --radius-glyph-lg: 3px;
+  --radius-tag: 4px;
+  --radius-xs: 6px;
+  --radius-mark: 7px;
+  --radius-sm: 8px;
+  --radius-btn: 9px;
+  --radius-mark-lg: 10px;
+  --radius-stat: 11px;
+  --radius-md: 12px;
+  --radius-card: 14px;
+  --radius-input-lg: 16px;
+  --radius-lg-sm: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 20px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgb(24 24 27 / 4%);
+  --shadow-md: 0 4px 16px rgb(24 24 27 / 6%), 0 1px 3px rgb(24 24 27 / 5%);
+  --shadow-lg: 0 16px 48px rgb(24 24 27 / 14%), 0 2px 8px rgb(24 24 27 / 8%);
+  --shadow-auth: 0 1px 2px rgb(24 24 27 / 4%), 0 12px 40px rgb(24 24 27 / 6%);
+
+  /* Type */
+  --font: "Hanken Grotesk", -apple-system, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", menlo, monospace;
+  --fs-micro: 10px;
+  --fs-overline: 11px;
+  --fs-meta: 12.5px;
+  --fs-body: 13.5px;
+  --fs-base: 14px;
+  --fs-input: 14.5px;
+  --fs-card-title: 15px;
+  --fs-modal-title: 17px;
+  --fs-lead: 16px;
+  --fs-title: 24px;
+  --fs-display: 40px;
+  --fs-display-sm: 34px;
+
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: 1.45;
+  color: var(--text);
+  background-color: var(--page);
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  text-rendering: optimizelegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #141416;
+  --page: #0c0c0e;
+  --subtle: #1d1d20;
+  --subtle-2: #18181b;
+  --hover: #222225;
+  --topbar-bg: rgb(20 20 22 / 85%);
+  --input-glass: oklch(100% 0 0deg / 3%);
+  --border: #26262a;
+  --border-strong: #303035;
+  --border-focus: #45454c;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --faint: #6b6b74;
+  --primary: #f4f4f5;
+  --primary-hover: #fff;
+  --on-primary: #18181b;
+  --mark-from: #fafafa;
+  --mark-to: #d4d4d8;
+  --mark-glyph: #18181b;
+  --mark-highlight: rgb(255 255 255 / 40%);
+  --green: oklch(78% 0.12 152deg);
+  --green-bg: oklch(28% 0.05 152deg);
+  --amber: oklch(80% 0.11 70deg);
+  --amber-bg: oklch(29% 0.05 70deg);
+  --blue: oklch(78% 0.11 266deg);
+  --blue-bg: oklch(28% 0.06 266deg);
+  --red: oklch(76% 0.13 25deg);
+  --red-bg: oklch(28% 0.06 25deg);
+  --accent: oklch(70% 0.14 266deg);
+  --accent-strong: oklch(78% 0.12 266deg);
+  --accent-tint: oklch(70% 0.14 266deg / 8%);
+  --accent-border: oklch(70% 0.14 266deg / 60%);
+  --accent-ring: oklch(70% 0.14 266deg / 12%);
+  --accent-glow: oklch(70% 0.14 266deg / 6%);
+  --ring: rgb(255 255 255 / 6%);
+  --overlay: rgb(0 0 0 / 55%);
+  --toast-bg: #f4f4f5;
+  --toast-text: #18181b;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 35%), 0 1px 3px rgb(0 0 0 / 30%);
+  --shadow-lg: 0 16px 48px rgb(0 0 0 / 50%), 0 2px 8px rgb(0 0 0 / 40%);
+  --shadow-auth: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 40px rgb(0 0 0 / 35%);
 }
 
 * { box-sizing: border-box; }
-html, body, #root { min-height: 100%; }
-body { margin: 0; background-color: #f5f7fb; color: #253047; }
-button, input, select, textarea { font: inherit; }
+
+html,
+body,
+#root { min-height: 100%; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background-color: var(--page);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+p { margin: 0; }
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button { cursor: pointer; }

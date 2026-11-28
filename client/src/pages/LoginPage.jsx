@@ -1,42 +1,88 @@
+import { useState } from 'react'
+import BrandMark from '../components/BrandMark.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
 
+const modes = {
+  login: {
+    title: 'Welcome back',
+    subtitle: 'Log in to manage your classes, deadlines, and study sessions.',
+    submit: 'Log in',
+    prompt: "Don't have an account?",
+    switchLabel: 'Register',
+  },
+  register: {
+    title: 'Create account',
+    subtitle: 'Sign up and start organizing your work in one place.',
+    submit: 'Create account',
+    prompt: 'Already have an account?',
+    switchLabel: 'Log in',
+  },
+}
+
 function LoginPage() {
-  usePageTitle('Login')
+  const [mode, setMode] = useState('login')
+  const [hasSwitched, setHasSwitched] = useState(false)
+  const isLogin = mode === 'login'
+  const copy = modes[mode]
+
+  usePageTitle(isLogin ? 'Login' : 'Register')
+
   const preventSubmit = (event) => event.preventDefault()
+  const switchMode = () => {
+    setMode(isLogin ? 'register' : 'login')
+    setHasSwitched(true)
+  }
+  // Stagger the form on first load; after a mode switch it enters right away.
+  const formClass = hasSwitched ? 'auth-form animate-element' : 'auth-form animate-element animate-delay-300'
 
   return (
-    <main className="auth-container">
-      <section className="auth-intro">
-        <p className="eyebrow">Welcome back</p>
-        <h1>Sync your schedule and stay on track.</h1>
-        <p>Log in to manage your classes, deadlines, and study sessions. New to StudySync? Create an account to get started.</p>
+    <main className="auth-page">
+      <section className="auth-card" aria-labelledby="auth-heading">
+        <div className="animate-element">
+          <BrandMark large />
+        </div>
+        <h1 id="auth-heading" className="animate-element animate-delay-100">{copy.title}</h1>
+        <p className="auth-subtitle animate-element animate-delay-200">{copy.subtitle}</p>
+
+        <form key={mode} className={formClass} onSubmit={preventSubmit}>
+          {!isLogin && (
+            <div className="field">
+              <label htmlFor="auth-name">Full name</label>
+              <div className="glass">
+                <input type="text" id="auth-name" name="name" placeholder="Your name" autoComplete="name" required />
+              </div>
+            </div>
+          )}
+          <div className="field">
+            <label htmlFor="auth-email">Email address</label>
+            <div className="glass">
+              <input type="email" id="auth-email" name="email" placeholder="student@example.com" autoComplete="email" required />
+            </div>
+          </div>
+          <div className="field">
+            <label htmlFor="auth-password">{isLogin ? 'Password' : 'Create a password'}</label>
+            <div className="glass">
+              <input
+                type="password"
+                id="auth-password"
+                name="password"
+                placeholder={isLogin ? 'Enter your password' : 'At least 8 characters'}
+                autoComplete={isLogin ? 'current-password' : 'new-password'}
+                minLength={isLogin ? undefined : 8}
+                required
+              />
+            </div>
+          </div>
+          <button type="submit" className="btn btn-primary btn-block">{copy.submit}</button>
+        </form>
+
+        <p className="auth-footer animate-element animate-delay-400">
+          {copy.prompt}{' '}
+          <button type="button" className="text-button" onClick={switchMode}>
+            {copy.switchLabel}
+          </button>
+        </p>
       </section>
-      <div className="auth-grid">
-        <section className="auth-card" aria-labelledby="login-heading">
-          <h2 id="login-heading">Log in</h2>
-          <p className="auth-subtitle">Enter your account information.</p>
-          <form className="auth-form" onSubmit={preventSubmit}>
-            <label htmlFor="login-email">Email address</label>
-            <input type="email" id="login-email" name="email" placeholder="student@example.com" autoComplete="email" required />
-            <label htmlFor="login-password">Password</label>
-            <input type="password" id="login-password" name="password" placeholder="Enter your password" autoComplete="current-password" required />
-            <button type="submit" className="button">Log In</button>
-          </form>
-        </section>
-        <section className="auth-card signup-card" aria-labelledby="signup-heading">
-          <h2 id="signup-heading">Create an account</h2>
-          <p className="auth-subtitle">Sign up and start organizing your work.</p>
-          <form className="auth-form" onSubmit={preventSubmit}>
-            <label htmlFor="signup-name">Full name</label>
-            <input type="text" id="signup-name" name="name" placeholder="Your name" autoComplete="name" required />
-            <label htmlFor="signup-email">Email address</label>
-            <input type="email" id="signup-email" name="email" placeholder="student@example.com" autoComplete="email" required />
-            <label htmlFor="signup-password">Create a password</label>
-            <input type="password" id="signup-password" name="password" placeholder="Choose a password" autoComplete="new-password" minLength="8" required />
-            <button type="submit" className="button">Sign Up</button>
-          </form>
-        </section>
-      </div>
     </main>
   )
 }
