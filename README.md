@@ -23,19 +23,28 @@ npm install
 npm run dev
 ```
 
+## PRE Phase 2 (Phase 1)
+
 Run HTML shortcut:
+
 1. Install dependencies
+
 ```
 npm install
 ```
-2. Run npm html shortcut scripts (starts HTML server and opens up landing page)
+
+2. cd -> phase-1-html and run npm html shortcut scripts (starts HTML server and opens up landing page)
+
 ```
 npm run html
 ```
+
 this function runs:
+
 ```
 http-server . -p 8000 -o /landing-page.html
 ```
+
 which is in the package.json scripts section.
 
 ## Phase 1: HTML and CSS Pages
