@@ -1,4 +1,4 @@
-# Basic CI workflow for HTML, CSS, and JavaScript linting.
+# Lint the React client.
 
 name: CI
 
@@ -10,6 +10,9 @@ permissions:
 jobs:
   lint:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
 
     steps:
       - name: Check out repository
@@ -20,15 +23,10 @@ jobs:
         with:
           node-version: '20.19'
           cache: npm
+          cache-dependency-path: client/package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Basic Linting for HTML (pre frameworks)
-        run: npm run lint:html
-
-      - name: Run CSS Linting (pre frameworks)
-        run: npm run lint:css
-
-      - name: Run JavaScript Linting (pre frameworks)
-        run: npm run lint:js
+      - name: Lint client
+        run: npm run lint
