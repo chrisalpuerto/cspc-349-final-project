@@ -2,14 +2,7 @@ import { Link, useParams, useNavigate } from 'react-router-dom'
 import BackLink from '../components/BackLink.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
 import { getEvent, deleteEvent } from '../utils/eventStorage.js'
-
-const eventTypes = {
-  assignment: 'Assignment',
-  exam: 'Exam',
-  study: 'Study Session',
-  personal: 'Personal',
-  holiday: 'Holiday'
-}
+import { formatEventType, formatEventTime } from '../utils/eventFormat.js'
 
 function EventPage() {
   usePageTitle('Event Details')
@@ -27,7 +20,7 @@ function EventPage() {
     )
   }
 
-  const eventType = eventTypes[event.type] || event.type
+  const eventType = formatEventType(event.type)
 
   const formattedDate = event.date ? new Date(`${event.date}T00:00:00`).toLocaleDateString('en-US', {
     month: 'long',
@@ -36,11 +29,7 @@ function EventPage() {
   })
   : 'Not specified'
 
-  const formattedTime = event.time ? new Date(`2000-01-01T${event.time}`).toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-  })
-  :'Not specified'
+  const formattedTime = formatEventTime(event.time) || 'Not specified'
 
   const details = [
     {label: 'Course', value: event.course || 'Not specified'},

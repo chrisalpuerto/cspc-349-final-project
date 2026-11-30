@@ -4,6 +4,7 @@ import AddEventModal from '../components/AddEventModal.jsx'
 import Toast from '../components/Toast.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
 import { getEvents } from '../utils/eventStorage.js'
+import { formatEventType, formatEventTime } from '../utils/eventFormat.js'
 
 const TOAST_DURATION_MS = 2600
 
@@ -105,18 +106,34 @@ function CalendarPage() {
             <div className="empty-day" aria-hidden="true" key={`empty-${index}`} />
           ))}
           {Array.from({ length: daysInMonth }, (_, index) => index + 1).map((day) => {
-            const dayEvents = monthEvents.filter(event => event.date === formatDate(day))
+            const dayEvents = monthEvents
+              .filter(event => event.date === formatDate(day))
+              .sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'))
             return (
               <div className={`day ${isToday(day) ? 'today' : ''}`} key={day}>
                 <span className="day-number">{day}</span>
-                {dayEvents.map(event => (
-                  <Link key={event.id}
-                    to={`/event/${event.id}`}
-                    className={`event ${event.type || ''}`}
-                  >
-                    {event.title}
-                  </Link>
-                ))}
+                {dayEvents.map(event => {
+                  const time = formatEventTime(event.time)
+                  const type = formatEventType(event.type)
+                  const course = event.course?.trim()
+                  const meta = [time, type, course].filter(Boolean).join(' · ')
+                  return (
+                    <Link key={event.id}
+                      to={`/event/${event.id}`}
+                      className={`event ${event.type || ''}`}
+                      title={meta ? `${event.title} — ${meta}` : event.title}
+                    >
+                      <span className="event-title">{event.title}</span>
+                      {meta && (
+                        <span className="event-meta">
+                          {time && <span className="event-time">{time}</span>}
+                          {type && <span>{type}</span>}
+                          {course && <span>{course}</span>}
+                        </span>
+                      )}
+                    </Link>
+                  )
+                })}
               </div>
             )
           })}

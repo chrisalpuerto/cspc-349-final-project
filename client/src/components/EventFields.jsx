@@ -17,7 +17,7 @@ function EventFields({ autoFocus = false, event = {} }) {
       </div>
       <div className="field">
         <label htmlFor="event-course">Course <span className="optional">(optional)</span></label>
-        <input className="input" type="text" id="event-course" name="course" placeholder="Example: CPSC 349" />
+        <input className="input" type="text" id="event-course" name="course" placeholder="Example: CPSC 349" defaultValue={event.course || ''} />
       </div>
       <div className="field">
         <label htmlFor="event-type">Event type</label>
