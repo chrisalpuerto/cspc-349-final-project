@@ -8,13 +8,9 @@ The project proposal and team information are available in [CPSC 349 - Team and 
 
 The `client` folder contains the React and JavaScript application.
 
-Run it from the client folder:
-
-```bash
-cd client
-npm install
+Run it from the client foldercd client  
+npm install  
 npm run dev
-```
 
 Or run it from the project root using the root development script:
 
@@ -23,7 +19,7 @@ npm install
 npm run dev
 ```
 
-## PRE Phase 2 (Phase 1)
+## Phase 1 (Pre Phase 2)
 
 Run HTML shortcut:
 
