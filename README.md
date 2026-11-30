@@ -1,4 +1,5 @@
 # StudySync - CPSC 349 Final Project
+## AUTHORS: Christopher Alpuerto, Andrew Garcia
 
 StudySync is a personal and collaborative study-planning web application. It is intended to help students organize assignments, exams, deadlines, study sessions, and academic goals in one place.
 
