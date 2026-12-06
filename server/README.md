@@ -16,14 +16,14 @@
 
 - initial sign up / register for use
 
-- [ ] GET /events/?start=&end=
+- [x] GET /events?start=&end=
 
 - get all events with start and end date params
 
-- [ ] GET /events/:id
+- [x] GET /events/:id
 
--
+- get one event owned by the authenticated user
 
-- [ ] POST /events
-- [ ] PATCH /events/:id
-- [ ] DELETE /event/:id
+- [x] POST /events
+- [x] PATCH /events/:id
+- [x] DELETE /events/:id
