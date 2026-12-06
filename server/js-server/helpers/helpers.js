@@ -1,16 +1,18 @@
 // helper functions
 
-const { Pool } = require("pg")
+// postgres function
+const { Pool } = require("pg");
+const bcrypt = require("bcrypt");
 
-function connectDB(){
+function connectDB() {
     return new Pool({
         connectionString: process.env.DATABASE_URL
     });
-};
+}
 
 async function checkDBconnection(db) {
     await db.query("SELECT 1");
-};
+}
 async function checkInitialSchema(db) {
     const query = `
     SELECT
@@ -28,22 +30,51 @@ async function checkInitialSchema(db) {
     `;
     const values = ["app", "users"];
     const result = await db.query(query, values);
-    return result.rows[0]
-};
+    return result.rows[0];
+}
 async function signupUser(db, username, email, passwordHash) {
     const query = `
     INSERT INTO app.users (username, email, password_hash)
     VALUES ($1, $2, $3)
     RETURNING id, username, email, created_at
     `
-    const values = [username, email, passwordHash]
-    const result = await db.query(query, values)
-    return result.rows[0]
-};
+    const values = [username, email, passwordHash];
+    const result = await db.query(query, values);
+    return result.rows[0];
+}
+
+async function loginUser(db, username, password) {
+    const query = `
+    SELECT id, username, password_hash, created_at
+    FROM app.users
+    WHERE username = $1
+    `
+    const values = [username];
+    const result = await db.query(query, values);
+
+    const user = result.rows[0];
+    if (!user) {
+        return null;
+    }
+    const passwordMatches = await bcrypt.compare(
+        password,
+        user.password_hash,
+    );
+    if (!passwordMatches) {
+        return null;
+    }
+
+    return {
+        id: user.id,
+        username: user.username,
+        created_at: user.created_at
+    };
+}
 
 module.exports = {
     connectDB,
     checkDBconnection,
     checkInitialSchema,
-    signupUser
+    signupUser,
+    loginUser
 };
