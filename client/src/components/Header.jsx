@@ -1,6 +1,7 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import useTheme from '../hooks/useTheme.js'
 import BrandMark from './BrandMark.jsx'
+import { getSession, logout } from '../utils/api.js'
 
 const navClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')
 
@@ -23,6 +24,16 @@ function MoonIcon() {
 
 function Header() {
   const { isDark, toggleTheme } = useTheme()
+  const navigate = useNavigate()
+
+  useLocation()
+
+  const session = getSession()
+
+  const handleLogout = () => {
+    logout()
+    navigate('/login', { replace: true})
+  }
 
   return (
     <header className="site-header">
@@ -33,7 +44,9 @@ function Header() {
       <nav className="site-nav" aria-label="Main navigation">
         <NavLink to="/" end className={navClass}>Home</NavLink>
         <NavLink to="/calendar" className={navClass}>Calendar</NavLink>
-        <NavLink to="/login" className={navClass}>Login</NavLink>
+        {session ? ( <button type = "button" className="nav-link logout-button" onClick = {handleLogout}>Logout</button>) : (
+          <NavLink to="/login" className={navClass}>Login</NavLink>
+        )}
         <span className="nav-divider" aria-hidden="true" />
         <button
           type="button"

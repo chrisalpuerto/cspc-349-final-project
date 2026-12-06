@@ -1020,3 +1020,23 @@ html:has(.modal-overlay[open]) { overflow: hidden; }
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+.logout-button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 7px 11px;
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--muted);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.logout-button:hover{
+  color: var(--text);
+  background: var(--subtle);
+}
