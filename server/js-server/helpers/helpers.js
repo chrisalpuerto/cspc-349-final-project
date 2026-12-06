@@ -71,10 +71,134 @@ async function loginUser(db, username, password) {
     };
 }
 
+const eventColumns = `
+    id,
+    title,
+    course,
+    event_type AS type,
+    event_date AS date,
+    TO_CHAR(event_time, 'HH24:MI') AS time,
+    description,
+    completed,
+    created_at,
+    updated_at
+`;
+
+async function getEventsDateRange(db, userId, startDate, endDate) {
+    const query = `
+        SELECT ${eventColumns}
+        FROM app.events
+        WHERE user_id = $1
+            AND event_date BETWEEN $2 AND $3
+        ORDER BY event_date ASC, event_time ASC NULLS LAST
+    `;
+    const values = [userId, startDate, endDate];
+    const result = await db.query(query, values);
+    return result.rows;
+}
+
+async function getEventById(db, userId, eventId) {
+    const query = `
+        SELECT ${eventColumns}
+        FROM app.events
+        WHERE id = $1
+            AND user_id = $2
+    `;
+    const result = await db.query(query, [eventId, userId]);
+    return result.rows[0] || null;
+}
+
+async function createEvent(db, userId, event) {
+    const query = `
+        INSERT INTO app.events (
+            user_id,
+            title,
+            course,
+            event_type,
+            event_date,
+            event_time,
+            description,
+            completed
+        )
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+        RETURNING ${eventColumns}
+    `;
+    const values = [
+        userId,
+        event.title,
+        event.course || null,
+        event.type,
+        event.date,
+        event.time || null,
+        event.description || null,
+        event.completed ?? false
+    ];
+    const result = await db.query(query, values);
+    return result.rows[0];
+}
+
+async function updateEvent(db, userId, eventId, updates) {
+    const columnNames = {
+        title: "title",
+        course: "course",
+        type: "event_type",
+        date: "event_date",
+        time: "event_time",
+        description: "description",
+        completed: "completed"
+    };
+    const entries = Object.entries(updates)
+        .filter(([key, value]) => columnNames[key] && value !== undefined);
+
+    if (entries.length === 0) {
+        return getEventById(db, userId, eventId);
+    }
+
+    const values = entries.map(([key, value]) => {
+        if (["course", "time", "description"].includes(key) && value === "") {
+            return null;
+        }
+        return value;
+    });
+    const assignments = entries
+        .map(([key], index) => `${columnNames[key]} = $${index + 1}`)
+        .join(", ");
+
+    values.push(eventId, userId);
+    const eventIdPosition = entries.length + 1;
+    const userIdPosition = entries.length + 2;
+    const query = `
+        UPDATE app.events
+        SET ${assignments}, updated_at = NOW()
+        WHERE id = $${eventIdPosition}
+            AND user_id = $${userIdPosition}
+        RETURNING ${eventColumns}
+    `;
+    const result = await db.query(query, values);
+    return result.rows[0] || null;
+}
+
+async function deleteEvent(db, userId, eventId) {
+    const query = `
+        DELETE FROM app.events
+        WHERE id = $1
+            AND user_id = $2
+        RETURNING id
+    `;
+    const result = await db.query(query, [eventId, userId]);
+    return result.rows[0] || null;
+
+}
+
 module.exports = {
     connectDB,
     checkDBconnection,
     checkInitialSchema,
     signupUser,
-    loginUser
+    loginUser,
+    getEventsDateRange,
+    getEventById,
+    createEvent,
+    updateEvent,
+    deleteEvent
 };
