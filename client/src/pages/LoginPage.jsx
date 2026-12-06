@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import BrandMark from '../components/BrandMark.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
+import { login, register } from '../utils/api.js'
 
 const modes = {
   login: {
@@ -22,13 +24,62 @@ const modes = {
 function LoginPage() {
   const [mode, setMode] = useState('login')
   const [hasSwitched, setHasSwitched] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
+  const navigate = useNavigate()
   const isLogin = mode === 'login'
   const copy = modes[mode]
 
   usePageTitle(isLogin ? 'Login' : 'Register')
 
-  const preventSubmit = (event) => event.preventDefault()
+  const handleSubmit = async(event) => {
+    event.preventDefault()
+
+    if(loading) return
+
+    setLoading(True)
+    setError('')
+    setSuccess('')
+
+    const formData = new FormData(event.currentTarget)
+    const username = formData.get('username').trim()
+    const password = formData.get('password')
+    const email = formData.get('email').trim() || ''
+
+    try{
+      if(!username){
+        throw new Error('Please enter your username.')
+      }
+
+      if(isLogin){
+        await login(username, password)
+
+        navigate('/calendar', { replace: true })
+      }
+
+      else{
+        await register(username, email, password)
+        setMode('login')
+        setHasSwitched(true)
+        setSuccess('Account created successfully. Please log in.')
+      }
+    }
+
+    catch (err) {
+      setError(err.message || 'Something went wrong. Please try again.')
+    }
+
+    finally{
+      setLoading(false)
+    }
+  }
+  
   const switchMode = () => {
+    if (loading) return
+
+    setError('')
+    setSuccess('')
     setMode(isLogin ? 'register' : 'login')
     setHasSwitched(true)
   }
@@ -44,19 +95,19 @@ function LoginPage() {
         <h1 id="auth-heading" className="animate-element animate-delay-100">{copy.title}</h1>
         <p className="auth-subtitle animate-element animate-delay-200">{copy.subtitle}</p>
 
-        <form key={mode} className={formClass} onSubmit={preventSubmit}>
+        <form key={mode} className={formClass} onSubmit={handleSubmit}>
           {!isLogin && (
             <div className="field">
-              <label htmlFor="auth-name">Full name</label>
+              <label htmlFor="auth-username">Username</label>
               <div className="glass">
-                <input type="text" id="auth-name" name="name" placeholder="Your name" autoComplete="name" required />
+                <input type="text" id="auth-username" name="username" placeholder="Enter your username" autoComplete="username" required />
               </div>
             </div>
           )}
           <div className="field">
-            <label htmlFor="auth-email">Email address</label>
+            <label htmlFor="auth-email">Email address (optional)</label>
             <div className="glass">
-              <input type="email" id="auth-email" name="email" placeholder="student@example.com" autoComplete="email" required />
+              <input type="email" id="auth-email" name="email" placeholder="student@example.com" autoComplete="email"/>
             </div>
           </div>
           <div className="field">
@@ -73,12 +124,28 @@ function LoginPage() {
               />
             </div>
           </div>
-          <button type="submit" className="btn btn-primary btn-block">{copy.submit}</button>
+          {error && (
+            <p className = "auth-message auth-error" role = "alert">
+              {error}
+            </p>
+          )}
+          {success && (
+            <p className = "auth-message auth-success" role = "status">
+              {success}
+            </p>
+          )}
+          <button
+            type = "submit"
+            className = "btn btn-primary btn-block"
+            disabled = {loading}
+          >
+            {loading ? (isLogin ? 'Logging in...' : 'Creating account...') : copy.submit}
+          </button>
         </form>
 
         <p className="auth-footer animate-element animate-delay-400">
           {copy.prompt}{' '}
-          <button type="button" className="text-button" onClick={switchMode}>
+          <button type="button" className="text-button" onClick={switchMode} disabled = {loading}>
             {copy.switchLabel}
           </button>
         </p>
