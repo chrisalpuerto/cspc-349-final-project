@@ -5,12 +5,11 @@ package main
 
 import (
 	"context"
-	"log"
 	"net/http"
-	"os"
 
 	"github.com/gin-gonic/gin"
-	"github.com/jackc/pgx/v5/pgxpool"
+
+	"go-server/helpers"
 )
 
 func health(c *gin.Context) {
@@ -18,26 +17,9 @@ func health(c *gin.Context) {
 		"status": "healthy",
 	})
 }
-func connectPostgresDB() *pgxpool.Pool {
-	databaseURL := os.Getenv("DATABASE_URL")
-	if databaseURL == "" {
-		log.Fatal("DATABASE_URL did not import from .env")
-	}
-	db, err := pgxpool.New(context.Background(), databaseURL)
-	if err != nil {
-		log.Fatalf("Unable to create db pool: %v", err)
-	}
-
-	if err := db.Ping(context.Background()); err != nil {
-		db.Close()
-		log.Fatalf("Unable to ping db: %v", err)
-	}
-	log.Println("Connected to postgres db successfully.")
-	return db
-}
 
 func main() {
-	db := connectPostgresDB()
+	db := helpers.ConnectPostgresDB()
 	defer db.Close()
 
 	router := gin.Default()
