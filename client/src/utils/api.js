@@ -37,7 +37,7 @@ async function request(endpoint, method = "GET", data, requiresAuth = false){
     const options = {
         method,
         headers: {
-            Accept: "applications/json"
+            Accept: "application/json"
         }
     }
 
@@ -45,7 +45,7 @@ async function request(endpoint, method = "GET", data, requiresAuth = false){
         const session = getSession()
 
         if(!session){
-            throw new Error('Pkease log in again.')
+            throw new Error('Please log in again.')
         }
 
         options.headers.Authorization = `Bearer ${session.token}`
@@ -136,5 +136,5 @@ export async function updateEvent(id, eventData){
 }
 
 export function deleteEvent(id){
-    return request(`/event/${encodeURIComponent(id)}`,"DELETE", undefined, true);
+    return request(`/events/${encodeURIComponent(id)}`, "DELETE", undefined, true);
 }
