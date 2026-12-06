@@ -8,7 +8,7 @@
 
 - health endpoint
 
-- [ ] POST /auth/login
+- [x] POST /auth/login
 
 - login for user
 
