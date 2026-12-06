@@ -43,17 +43,6 @@ The API image installs production dependencies with `npm ci --omit=dev`, clears 
 
 The optimized containers do not bind-mount source code. Source changes therefore require an image rebuild. This trades development hot reload for smaller, more reproducible runtime images. Developers who need Vite hot reload can still run the client directly outside the optimized Compose runtime.
 
-### Image-size verification
-
-Clean local builds produced these Docker image sizes:
-
-| Image | Original | Optimized | Reduction |
-|---|---:|---:|---:|
-| Frontend | 434 MB | 92.2 MB | About 79% |
-| API server | 364 MB | 247 MB | About 32% |
-
-Exact sizes can vary slightly by computer architecture and upstream base-image release. The frontend reduction comes from discarding the Node/Vite build stage and retaining only Nginx plus approximately 328 KB of compiled application files. The API reduction comes from using Node Alpine, installing production dependencies only, clearing npm's cache, and copying only runtime source files.
-
 The optimized API was also verified to run as the non-root `node` user. Clean, no-cache builds passed frontend compilation, API dependency installation, SPA fallback routing, database connectivity, bcrypt signup/login, and JWT verification.
 
 ## Why this matters
