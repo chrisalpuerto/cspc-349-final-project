@@ -47,10 +47,9 @@ function LoginPage() {
       const formData = new FormData(event.currentTarget)
       const username = formData.get('username')?.trim() || ''
       const password = formData.get('password')
-      //const email = formData.get('email').trim() || ''
 
       if(!username){
-        throw new Error('Please enter your username.')
+        throw new Error(isLogin ? 'Please enter your username or email.' : 'Please enter your username.')
       }
 
       if(isLogin){
@@ -60,7 +59,11 @@ function LoginPage() {
       }
 
       else{
-        await register(username, null, password)
+        const email = formData.get('email').trim() || ''
+        if (!email) {
+          throw new Error('Please enter your email.')
+        }
+        await register(username, email, password)
         setMode('login')
         setHasSwitched(true)
         setSuccess('Account created successfully. Please log in.')
@@ -98,20 +101,37 @@ function LoginPage() {
 
         <form key={mode} className={formClass} onSubmit={handleSubmit}>
           <div className = "field">
-            <label htmlFor = "auth-username">Username</label>
+            <label htmlFor = "auth-username">{isLogin ? 'Username or email' : 'Username'}</label>
 
             <div className="glass">
               <input
                 type = "text"
                 id = "auth-username"
                 name = "username"
-                placeholder = "Enter your username"
-                maxLength = {32}
+                placeholder = {isLogin ? 'Enter your username or email' : 'Choose a username'}
+                autoComplete="username"
+                maxLength = {isLogin ? 254 : 32}
                 required
               />
             </div>
           </div>
 
+          {!isLogin && (<div className="field">
+            <label htmlFor="auth-email">
+              Email
+            </label>
+            <div className="glass">
+              <input
+                type="email"
+                id="auth-email"
+                name="email"
+                placeholder="Enter your email address"
+                autoComplete="email"
+                maxLength={254}
+                required
+              />
+            </div>
+          </div>)}
           <div className="field">
             <label htmlFor="auth-password">{isLogin ? 'Password' : 'Create a password'}</label>
             <div className="glass">
@@ -126,7 +146,7 @@ function LoginPage() {
               />
             </div>
           </div>
-          
+
           {error && (
             <p className = "auth-message auth-error" role = "alert">
               {error}

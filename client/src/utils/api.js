@@ -45,6 +45,8 @@ async function request(endpoint, method = "GET", data, requiresAuth = false){
         const session = getSession()
 
         if(!session){
+            clearSession()
+            window.location.replace('/login')
             throw new Error('Please log in again.')
         }
 
@@ -62,6 +64,7 @@ async function request(endpoint, method = "GET", data, requiresAuth = false){
 
     if (response.status === 401 && requiresAuth){
         clearSession()
+        window.location.replace('/login')
         throw new Error('Session expired. Please log in again.')
     }
 
@@ -84,14 +87,14 @@ export function checkDatabase(){
     return request("/check-db")
 }
 
-export async function login(username, password){
-    const result = await request('/auth/login', 'POST', { username, password })
+export async function login(identifier, password){
+    const result = await request('/auth/login', 'POST', { username: identifier, password })
     saveSession(result.user, result.token)
     return result.user
 }
 
 export async function register(username, email, password){
-    const result = await request('/auth/sign-up', 'POST', {username, email: email || null, password})
+    const result = await request('/auth/sign-up', 'POST', {username, email, password})
     return result.user
 }
 
