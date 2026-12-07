@@ -165,10 +165,10 @@ function CalendarPage() {
                   return (
                     <Link key={event.id}
                       to={`/event/${event.id}`}
-                      className={`event ${event.type || ''}`}
+                      className={`event ${event.type || ''} ${event.completed ? 'completed' : ''}`}
                       title={meta ? `${event.title} — ${meta}` : event.title}
                     >
-                      <span className="event-title">{event.title}</span>
+                      <span className="event-title">{event.completed && (<span className="completion-checl">✓ </span>)}{event.title}</span>
                       {meta && (
                         <span className="event-meta">
                           {time && <span className="event-time">{time}</span>}
