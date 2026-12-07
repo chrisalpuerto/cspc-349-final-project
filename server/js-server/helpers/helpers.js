@@ -43,19 +43,21 @@ async function signupUser(db, username, email, passwordHash) {
     return result.rows[0];
 }
 
-async function loginUser(db, username, password) {
+async function loginUser(db, identifier, password) {
     const query = `
-    SELECT id, username, password_hash, created_at
+    SELECT id, username, email, password_hash, created_at
     FROM app.users
-    WHERE username = $1
-    `
-    const values = [username];
+    WHERE username = $1 OR email = $1
+    `;
+    const values = [identifier];
     const result = await db.query(query, values);
 
-    const user = result.rows[0];
-    if (!user) {
+    if (result.rows.length !== 1) {
         return null;
     }
+
+    const user = result.rows[0];
+
     const passwordMatches = await bcrypt.compare(
         password,
         user.password_hash,
@@ -67,6 +69,7 @@ async function loginUser(db, username, password) {
     return {
         id: user.id,
         username: user.username,
+        email: user.email,
         created_at: user.created_at
     };
 }

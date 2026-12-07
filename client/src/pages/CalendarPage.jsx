@@ -3,25 +3,20 @@ import { Link } from 'react-router-dom'
 import AddEventModal from '../components/AddEventModal.jsx'
 import Toast from '../components/Toast.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
-import { getEvents } from '../utils/eventStorage.js'
+import { getEvents } from '../utils/api.js'
 import { formatEventType, formatEventTime } from '../utils/eventFormat.js'
 
 const TOAST_DURATION_MS = 2600
 
-/*const events = {
-  9: { label: 'CPSC 349 Project', className: '' },
-  11: { label: 'Study Session', className: 'study' },
-  14: { label: 'Midterm Exam', className: 'exam' },
-  27: { label: 'Assignment Due', className: '' },
-  31: { label: 'Halloween', className: 'holiday', isLink: false },
-}*/
-
 function CalendarPage() {
   usePageTitle('Calendar')
   const [currentDate, setCurrentDate] = useState(new Date())
-  const [events, setEvents] = useState(() => getEvents())
+  const [events, setEvents] = useState([])
   const [isAdding, setIsAdding] = useState(false)
   const [showToast, setShowToast] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [refreshKey, setRefreshKey] = useState(0)
 
   const year = currentDate.getFullYear()
   const month = currentDate.getMonth()
@@ -42,6 +37,52 @@ function CalendarPage() {
     return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
   }
 
+  const startDate = formatDate(1)
+  const endDate = formatDate(daysInMonth)
+
+  useEffect(() => {
+    let cancelled = false
+
+    const loadEvents = async () => {
+      setLoading(true)
+      setError('')
+      setEvents([])
+
+      try{
+        const data = await getEvents(startDate, endDate)
+
+        if (!cancelled){
+          setEvents(data.map(event => ({
+            ...event,
+            id: String(event.id),
+            date: String(event.date).slice(0, 10),
+            time: event.time || '',
+            course: event.course || '',
+            description: event.description || ''
+          })))
+        }
+      }
+
+      catch (err){
+        if (!cancelled){
+          setError(err.message || 'Unable to load events.')
+        }
+      }
+
+      finally{
+        if (!cancelled){
+          setLoading(false)
+        }
+      }
+    }
+
+    loadEvents()
+
+    return () => {
+      cancelled = true
+    }
+  }, [startDate, endDate, refreshKey])
+  
   const changeMonth = (direction) => {
     setCurrentDate(previous => new Date(
         previous.getFullYear(),
@@ -68,8 +109,9 @@ function CalendarPage() {
   }, [showToast])
 
   const handleSave = () => {
-    setEvents(getEvents())
     setIsAdding(false)
+    setShowToast(true)
+    setRefreshKey(previous => previous + 1)
   }
 
   return (
@@ -77,7 +119,8 @@ function CalendarPage() {
       <div className="page-head">
         <div>
           <h1>{monthName}</h1>
-          <p className="page-sub">{monthEvents.length} {monthEvents.length === 1 ? 'event' : 'events'} this month</p>
+          <p className="page-sub">{loading
+            ? 'Loading events...' : error ? 'Unable to load events' : `${monthEvents.length} ${monthEvents.length === 1 ? 'event' : 'events'} this month`}</p>
           <div className="calendar-navigation">
             <button type="button" className="btn btn-ghost" aria-label="Previous Month" onClick={() => changeMonth(-1)}>
               ‹
@@ -97,8 +140,10 @@ function CalendarPage() {
           Add Event
         </button>
       </div>
+      {error && (<p className = "auth-message auth-error" role = "alert">{error}</p>)}
       <section className="card">
-        <div className="calendar-grid" aria-label={`${monthName} calendar`}>
+        <div className="calendar-grid" aria-label={`${monthName} calendar`}
+          aria-busy={loading}>
           {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
             <div className="day-name" key={day}>{day}</div>
           ))}
@@ -120,10 +165,10 @@ function CalendarPage() {
                   return (
                     <Link key={event.id}
                       to={`/event/${event.id}`}
-                      className={`event ${event.type || ''}`}
+                      className={`event ${event.type || ''} ${event.completed ? 'completed' : ''}`}
                       title={meta ? `${event.title} — ${meta}` : event.title}
                     >
-                      <span className="event-title">{event.title}</span>
+                      <span className="event-title">{event.completed && (<span className="completion-checl">✓ </span>)}{event.title}</span>
                       {meta && (
                         <span className="event-meta">
                           {time && <span className="event-time">{time}</span>}

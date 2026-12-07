@@ -54,23 +54,41 @@ app.post("/auth/sign-up", async (req, res) => {
     try {
         const { username, email, password } = req.body;
 
-        if ( !username || !password) {
+        if (typeof username !== "string" || typeof email !== "string" || typeof password !== "string") {
             return res.status(400).json({
-                error: "username and password are all required."
+                error: "Username, email and password are all required."
             });
         }
+
+        const cleanUsername = username.trim();
+        const cleanEmail = email.trim();
+
+        if (!cleanUsername || cleanUsername.length > 32 || cleanUsername.includes("@")) {
+            return res.status(400).json({error: "Enter a valid username of up to 32 characters without @."});
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(cleanEmail) || cleanEmail.length > 254){
+            return res.status(400).json({error: "Please enter a valid email address."});
+        }
+
+        if (password.length < 8 || Buffer.byteLength(password, "utf8") > 72) {
+            return res.status(400).json({error: "Password must contain at least 8 characters."});
+        }
+
         const passwordHash = await bcrypt.hash(password, 12);
-        const user = await signupUser(db, username, email, passwordHash);
+        const user = await signupUser(db, cleanUsername, cleanEmail, passwordHash);
         res.status(201).json({ user });
     } catch (error) {
         console.error(error);
         if (error.code === "23505") {
             return res.status(409).json({
-                error: "username or email already exists"
+                error: "Username or email already exists"
             });
         }
         res.status(500).json({
-            error: "unable to create user",
+            error: "Unable to create user",
         });
     }
 });
@@ -79,16 +97,17 @@ app.post("/auth/sign-up", async (req, res) => {
 app.post("/auth/login", async (req, res) => {
     try {
         const { username, password } = req.body;
-        if (!username || !password) {
+        if (typeof username !== "string" || typeof password !== "string" || !username.trim() || !password) {
             return res.status(400).json({
-                error: "username and password are required"
+                error: "Username (or email) and password are required"
             });
         }
 
-        const user = await loginUser(db, username, password);
+        const identifier = username.trim();
+        const user = await loginUser(db, identifier, password);
         if (!user) {
             return res.status(401).json({
-                error: "invalid username or password"
+                error: "Invalid username, email or password"
             });
         }
 

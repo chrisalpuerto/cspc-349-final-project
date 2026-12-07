@@ -994,3 +994,63 @@ html:has(.modal-overlay[open]) { overflow: hidden; }
   border-color: #b91c1c;
   color: #ffffff;
 }
+
+.auth-message {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.auth-error{
+  color: #dc2616;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.25)
+}
+
+.auth-success {
+  color: #16a34a;
+  background: rgba(22, 163, 74, 0.08);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+}
+
+.auth-form button:disabled,
+.auth-footer button:disabled{
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.logout-button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 7px 11px;
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--muted);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.logout-button:hover{
+  color: var(--text);
+  background: var(--subtle);
+}
+
+.event.completed {
+  opacity: 0.65;
+}
+
+.event.completed .event-title {
+  text-decoration: line-through;
+}
+
+.completion-check {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 700;
+}
