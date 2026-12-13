@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
 
+// Initialies the React application and enables browser routing.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

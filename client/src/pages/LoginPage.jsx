@@ -4,6 +4,7 @@ import BrandMark from '../components/BrandMark.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
 import { login, register } from '../utils/api.js'
 
+// Defines the text displayed for login and registration.
 const modes = {
   login: {
     title: 'Welcome back',
@@ -21,6 +22,7 @@ const modes = {
   },
 }
 
+// Displays the login and registration forms.
 function LoginPage() {
   const [mode, setMode] = useState('login')
   const [hasSwitched, setHasSwitched] = useState(false)
@@ -33,6 +35,7 @@ function LoginPage() {
 
   usePageTitle(isLogin ? 'Login' : 'Register')
 
+  // Processes the user's login or registration information.
   const handleSubmit = async(event) => {
     event.preventDefault()
 
@@ -79,6 +82,7 @@ function LoginPage() {
     }
   }
   
+  // Switches between the login and registration forms.
   const switchMode = () => {
     if (loading) return
 

@@ -5,6 +5,7 @@ import EventFields from '../components/EventFields.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
 import { getEvent, updateEvent } from '../utils/api.js'
 
+// Displays the form for editing an existing event.
 function EditEventPage() {
   usePageTitle('Edit Event')
 
@@ -19,6 +20,7 @@ function EditEventPage() {
   useEffect(() => {
     let cancelled = false
 
+    // Loads the existing event information into the form.
     const loadEvent = async () => {
       setLoading(true)
       setError('')
@@ -52,6 +54,7 @@ function EditEventPage() {
     }
   }, [id])
 
+  // Sends the updated event information to the backend.
   const handleSubmit = async (submitEvent) => {
     submitEvent.preventDefault()
 

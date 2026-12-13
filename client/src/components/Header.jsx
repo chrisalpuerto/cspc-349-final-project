@@ -22,6 +22,7 @@ function MoonIcon() {
   )
 }
 
+// Displays the navigation bar and account controls.
 function Header() {
   const { isDark, toggleTheme } = useTheme()
   const navigate = useNavigate()
@@ -30,6 +31,7 @@ function Header() {
 
   const session = getSession()
 
+  // Ends the current session and redirects the user to login.
   const handleLogout = () => {
     logout()
     navigate('/login', { replace: true})

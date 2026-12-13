@@ -1,3 +1,4 @@
+// Displays a temporary notification to the user.
 function Toast({ message, visible }) {
   return (
     <div

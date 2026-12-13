@@ -1,3 +1,4 @@
+// Defines readable labels for different event categories.
 export const eventTypes = {
   assignment: 'Assignment',
   exam: 'Exam',
@@ -6,6 +7,7 @@ export const eventTypes = {
   holiday: 'Holiday'
 }
 
+// Returns the display label for an event category.
 export function formatEventType(type) {
   return eventTypes[type] || type || ''
 }

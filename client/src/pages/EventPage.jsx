@@ -5,6 +5,7 @@ import usePageTitle from '../hooks/usePageTitle.js'
 import { getEvent, updateEvent, deleteEvent } from '../utils/api.js'
 import { formatEventType, formatEventTime } from '../utils/eventFormat.js'
 
+// Displays the selected event and its available actions.
 function EventPage() {
   usePageTitle('Event Details')
 
@@ -19,6 +20,7 @@ function EventPage() {
   useEffect(() => {
     let cancelled = false
 
+    // Retrieves the selected event from the backend.
     const loadEvent = async () => {
       setLoading(true)
       setError('')
@@ -92,6 +94,7 @@ function EventPage() {
     {label: 'Type', value: eventType},
   ]
 
+  // Updates the completion status of the event.
   const handleComplete = async () => {
     if (saving) return
 
@@ -113,6 +116,7 @@ function EventPage() {
     
   }
 
+  // Deletes the selected event after user confirmation.
   const handleDelete = async () => {
     if (saving) return
 

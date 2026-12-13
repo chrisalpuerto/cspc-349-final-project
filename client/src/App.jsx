@@ -8,10 +8,12 @@ import LoginPage from './pages/LoginPage.jsx'
 import { getSession } from './utils/api.js'
 import './App.css'
 
+// Redirects users without an active session to the login page.
 function ProtecetedRoute(){
   return getSession() ? <Outlet /> : <Navigate to = "/login" replace />
 }
 
+// Defines the application routs and page layout.
 function App() {
   return (
     <Routes>
