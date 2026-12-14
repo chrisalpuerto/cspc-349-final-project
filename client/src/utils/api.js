@@ -1,8 +1,10 @@
+// client-side API wrapper and session storage utilities.
 const API_URL = "/api";
 const SESSION_KEY = 'studysync-session'
 
 // Retrieves the current session and checks whether it has expired.
 export function getSession(){
+    // expired or malformed sessions are cleared before they reach the UI.
     try{
         const session = JSON.parse(sessionStorage.getItem(SESSION_KEY))
     
@@ -38,6 +40,7 @@ export function clearSession(){
 
 // Handles API requests, authentication and server responses.
 async function request(endpoint, method = "GET", data, requiresAuth = false){
+    // build a consistent fetch request for public and authenticated endpoints.
     const options = {
         method,
         headers: {
@@ -45,6 +48,7 @@ async function request(endpoint, method = "GET", data, requiresAuth = false){
         }
     }
 
+    // attach the current bearer token when the endpoint requires authentication.
     if(requiresAuth){
         const session = getSession()
 
@@ -62,6 +66,7 @@ async function request(endpoint, method = "GET", data, requiresAuth = false){
         options.body = JSON.stringify(data)
     }
 
+    // normalize JSON responses and convert API failures into usable errors.
     const response = await fetch(`${API_URL}${endpoint}`, options);
     const contentType = response.headers.get("content-type") || "";
     const result = contentType.includes("application/json") ? await response.json() : null;

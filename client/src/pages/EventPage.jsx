@@ -5,7 +5,6 @@ import usePageTitle from '../hooks/usePageTitle.js'
 import { getEvent, updateEvent, deleteEvent } from '../utils/api.js'
 import { formatEventType, formatEventTime } from '../utils/eventFormat.js'
 
-// Displays the selected event and its available actions.
 function EventPage() {
   usePageTitle('Event Details')
 

@@ -5,7 +5,6 @@ import EventFields from '../components/EventFields.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
 import { getEvent, updateEvent } from '../utils/api.js'
 
-// Displays the form for editing an existing event.
 function EditEventPage() {
   usePageTitle('Edit Event')
 

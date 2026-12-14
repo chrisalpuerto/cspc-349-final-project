@@ -1,4 +1,4 @@
-/* Shared event form fields, used by the Add Event modal and the Edit Event page. */
+/* shared event form fields, used by the Add Event modal and the Edit Event page. */
 function EventFields({ autoFocus = false, event = {} }) {
   return (
     <>

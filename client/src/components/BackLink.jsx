@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 
-// Provides a reusable link for returning from another page.
 function BackLink({ to, children }) {
   return (
     <Link to={to} className="btn btn-ghost btn-sm back-link">

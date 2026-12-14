@@ -1,7 +1,5 @@
-// Defines the storage key for locally saved events.
 const STORAGE_KEY = "studysync-events";
 
-// Retrieves events from local storage.
 export function getEvents(events){
     return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 }
@@ -11,7 +9,6 @@ export function saveEvents(events){
     localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
 }
 
-// Finds a locally stored event using its ID.
 export function getEvent(id){
     return getEvents().find(event => event.id === id);
 }

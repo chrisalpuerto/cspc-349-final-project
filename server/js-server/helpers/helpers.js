@@ -1,6 +1,6 @@
-// helper functions
+// database and authentication helper functions used by the API server.
 
-// postgres function
+// create a database pool from the runtime connection string.
 const { Pool } = require("pg");
 const bcrypt = require("bcrypt");
 
@@ -9,6 +9,8 @@ function connectDB() {
         connectionString: process.env.DATABASE_URL
     });
 }
+
+// verify that PostgreSQL is reachable and that the initial schema exists.
 
 async function checkDBconnection(db) {
     await db.query("SELECT 1");
@@ -32,6 +34,8 @@ async function checkInitialSchema(db) {
     const result = await db.query(query, values);
     return result.rows[0];
 }
+
+// create a user record after the caller has hashed the password.
 async function signupUser(db, username, email, passwordHash) {
     const query = `
     INSERT INTO app.users (username, email, password_hash)
@@ -42,6 +46,8 @@ async function signupUser(db, username, email, passwordHash) {
     const result = await db.query(query, values);
     return result.rows[0];
 }
+
+// find a user by username or email and compare the submitted password.
 
 async function loginUser(db, identifier, password) {
     const query = `
@@ -74,6 +80,7 @@ async function loginUser(db, identifier, password) {
     };
 }
 
+// shared projection that keeps event responses consistent across endpoints.
 const eventColumns = `
     id,
     title,
@@ -87,6 +94,7 @@ const eventColumns = `
     updated_at
 `;
 
+// return the authenticated user's events within an inclusive date range.
 async function getEventsDateRange(db, userId, startDate, endDate) {
     const query = `
         SELECT ${eventColumns}
@@ -100,6 +108,7 @@ async function getEventsDateRange(db, userId, startDate, endDate) {
     return result.rows;
 }
 
+// read one event only when it belongs to the authenticated user.
 async function getEventById(db, userId, eventId) {
     const query = `
         SELECT ${eventColumns}
@@ -111,6 +120,7 @@ async function getEventById(db, userId, eventId) {
     return result.rows[0] || null;
 }
 
+// insert a new event using parameterized values supplied by the route handler.
 async function createEvent(db, userId, event) {
     const query = `
         INSERT INTO app.events (
@@ -140,6 +150,7 @@ async function createEvent(db, userId, event) {
     return result.rows[0];
 }
 
+// update only supported fields and preserve ownership in the WHERE clause.
 async function updateEvent(db, userId, eventId, updates) {
     const columnNames = {
         title: "title",
@@ -181,6 +192,7 @@ async function updateEvent(db, userId, eventId, updates) {
     return result.rows[0] || null;
 }
 
+// delete one event owned by the authenticated user.
 async function deleteEvent(db, userId, eventId) {
     const query = `
         DELETE FROM app.events

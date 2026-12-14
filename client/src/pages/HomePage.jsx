@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import usePageTitle from '../hooks/usePageTitle.js'
 
+// public landing page that introduces StudySync and links to the application.
 function HomePage() {
   usePageTitle('Home')
 

@@ -1,4 +1,3 @@
-// Defines readable labels for different event categories.
 export const eventTypes = {
   assignment: 'Assignment',
   exam: 'Exam',

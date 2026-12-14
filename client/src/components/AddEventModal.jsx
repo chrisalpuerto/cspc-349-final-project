@@ -3,13 +3,10 @@ import EventFields from './EventFields.jsx'
 import Modal from './Modal.jsx'
 import { addEvent } from '../utils/api.js'
 
-
-// Displays the form for creating a new event.
 function AddEventModal({ open, onClose, onSave }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  // Clears any form errors and closes the modal
   const handleClose = () => {
     if (loading) return
 
@@ -17,7 +14,6 @@ function AddEventModal({ open, onClose, onSave }) {
     onClose()
   }
 
-  // Collects the form information and creates a new event through the API
   const handleSubmit = async (event) => {
     event.preventDefault()
 

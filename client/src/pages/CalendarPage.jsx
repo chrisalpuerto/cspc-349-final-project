@@ -8,7 +8,6 @@ import { formatEventType, formatEventTime } from '../utils/eventFormat.js'
 
 const TOAST_DURATION_MS = 2600
 
-// Displays monthly calendar and user's saved events.
 function CalendarPage() {
   usePageTitle('Calendar')
   const [currentDate, setCurrentDate] = useState(new Date())
@@ -19,6 +18,7 @@ function CalendarPage() {
   const [error, setError] = useState('')
   const [refreshKey, setRefreshKey] = useState(0)
 
+  // derive the API date range and calendar grid from the selected month.
   const year = currentDate.getFullYear()
   const month = currentDate.getMonth()
 
@@ -46,7 +46,7 @@ function CalendarPage() {
 
   useEffect(() => {
     let cancelled = false
-    
+
     // Retrieves events from the database to the API
     const loadEvents = async () => {
       setLoading(true)

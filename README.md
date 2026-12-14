@@ -5,13 +5,58 @@ StudySync is a personal and collaborative study-planning web application. It is 
 
 The project proposal and team information are available in [CPSC 349 - Team and Proposal.pdf](docs/CPSC%20349%20-%20Team%20and%20Proposal.pdf).
 
+## Getting Started
+
+Clone the repository and enter the project directory:
+
+```bash
+git clone https://github.com/chrisalpuerto/cspc-349-final-project.git
+cd cspc-349-final-project
+```
+
+### Run with npm
+
+Install the root and client dependencies, then start the React development server:
+
+```bash
+npm install
+cd client
+npm install
+npm run dev
+```
+
+The client is available at `http://localhost:5173`. To run the JavaScript API locally, create `server/.env` with a database connection and JWT secret, install its dependencies, and start it in a second terminal:
+
+```bash
+cd server/js-server
+npm install
+node server.js
+```
+
+The API listens on `http://localhost:8080`. A PostgreSQL database with the schema in `server/db/init/` must be running, and `server/.env` should contain `DATABASE_URL` and `JWT_SECRET`.
+
+### Run with Docker Compose
+
+Docker Desktop (or Docker Engine with the Compose plugin) must be installed and running. From the project root, set a JWT secret and start the frontend, API, and PostgreSQL services:
+
+```bash
+export JWT_SECRET="replace-with-a-long-random-secret"
+docker compose up --build
+```
+
+Open `http://localhost:5173` after the services become healthy. The API health check is available at `http://localhost:8080/health`. Stop the services with `Ctrl+C`, or use `docker compose down` from another terminal. See the [Docker server guide](docs/docker-server-docs/README.md) for persistent volumes, troubleshooting, and production notes.
+
 ## Phase 2: React Client
 
 The `client` folder contains the React and JavaScript application.
 
-Run it from the client foldercd client  
-npm install  
+Run it from the client folder:
+
+```bash
+cd client
+npm install
 npm run dev
+```
 
 Or run it from the project root using the root development script:
 
