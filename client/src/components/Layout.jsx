@@ -3,7 +3,7 @@ import Header from './Header.jsx'
 import ThemeProvider from '../context/ThemeProvider.jsx'
 
 function Layout() {
-  // Render the shared theme, navigation, and nested page outlet.
+  // render the shared theme, navigation, and nested page outlet.
   return (
     <ThemeProvider>
       <Header />

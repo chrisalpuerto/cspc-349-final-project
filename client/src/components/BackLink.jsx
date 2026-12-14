@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-// Reusable secondary navigation control for detail and edit pages.
+// reusable secondary navigation control for detail and edit pages.
 function BackLink({ to, children }) {
   return (
     <Link to={to} className="btn btn-ghost btn-sm back-link">

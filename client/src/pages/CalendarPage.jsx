@@ -8,7 +8,7 @@ import { formatEventType, formatEventTime } from '../utils/eventFormat.js'
 
 const TOAST_DURATION_MS = 2600
 
-// Display the current month and coordinate event loading, creation, and feedback.
+// display the current month and coordinate event loading, creation, and feedback.
 function CalendarPage() {
   usePageTitle('Calendar')
   const [currentDate, setCurrentDate] = useState(new Date())
@@ -19,7 +19,7 @@ function CalendarPage() {
   const [error, setError] = useState('')
   const [refreshKey, setRefreshKey] = useState(0)
 
-  // Derive the API date range and calendar grid from the selected month.
+  // derive the API date range and calendar grid from the selected month.
   const year = currentDate.getFullYear()
   const month = currentDate.getMonth()
 

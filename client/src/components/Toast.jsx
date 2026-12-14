@@ -1,4 +1,4 @@
-// Present short-lived status feedback without interrupting the current page.
+// present short-lived status feedback without interrupting the current page.
 function Toast({ message, visible }) {
   return (
     <div

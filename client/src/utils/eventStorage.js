@@ -1,7 +1,7 @@
-// Legacy local-storage event helpers retained for the Phase 1 client.
+// legacy local-storage event helpers retained for the Phase 1 client.
 const STORAGE_KEY = "studysync-events";
 
-// Read and persist the event collection in the browser.
+// read and persist the event collection in the browser.
 export function getEvents(events){
     return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 }
@@ -10,7 +10,7 @@ export function saveEvents(events){
     localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
 }
 
-// Find, create, update, and remove local events by their generated ID.
+// find, create, update, and remove local events by their generated ID.
 export function getEvent(id){
     return getEvents().find(event => event.id === id);
 }

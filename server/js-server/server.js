@@ -1,6 +1,6 @@
-// Express API server for authentication, health checks, and calendar events.
+// express API server for authentication, health checks, and calendar events.
 
-// Load dependencies and environment configuration.
+// load dependencies and environment configuration.
 const express = require("express");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
@@ -26,11 +26,11 @@ const {
 } = require("./helpers/helpers");
 const { requireAuth } = require("./middleware/auth");
 
-// Configure JSON parsing and the shared database connection pool.
+// configure JSON parsing and the shared database connection pool.
 app.use(express.json());
 const db = connectDB();
 
-// Public service health and database diagnostics.
+// public service health and database diagnostics.
 app.get("/health", (req, res) => {
     res.json({ status: "healthy" });
 });
@@ -48,7 +48,7 @@ app.get("/check-db", async (req, res) => {
     }
 });
 
-// Authentication routes: account creation and login token issuance.
+// authentication routes: account creation and login token issuance.
 app.post("/auth/sign-up", async (req, res) => {
 
     try {
@@ -142,7 +142,7 @@ const eventTypes = new Set([
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const timePattern = /^([01]\d|2[0-3]):[0-5]\d$/;
 
-// Protected event routes: list and retrieve the current user's events.
+// protected event routes: list and retrieve the current user's events.
 app.get("/events", requireAuth, async (req, res) => {
     try {
         const { start, end } = req.query;
