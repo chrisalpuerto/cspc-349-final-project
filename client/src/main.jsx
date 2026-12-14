@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
 
+// Mount the client with strict-mode checks and browser-based routing.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

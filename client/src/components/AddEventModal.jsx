@@ -3,10 +3,12 @@ import EventFields from './EventFields.jsx'
 import Modal from './Modal.jsx'
 import { addEvent } from '../utils/api.js'
 
+// Collect and submit a new event from the reusable modal form.
 function AddEventModal({ open, onClose, onSave }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+  // Prevent the modal from closing while a save request is in flight.
   const handleClose = () => {
     if (loading) return
 
@@ -14,6 +16,7 @@ function AddEventModal({ open, onClose, onSave }) {
     onClose()
   }
 
+  // Validate the form locally before sending it to the protected API route.
   const handleSubmit = async (event) => {
     event.preventDefault()
 

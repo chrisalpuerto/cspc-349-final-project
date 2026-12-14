@@ -21,6 +21,7 @@ const modes = {
   },
 }
 
+// Handle both login and registration flows with one shared form.
 function LoginPage() {
   const [mode, setMode] = useState('login')
   const [hasSwitched, setHasSwitched] = useState(false)
@@ -33,6 +34,7 @@ function LoginPage() {
 
   usePageTitle(isLogin ? 'Login' : 'Register')
 
+  // Validate credentials, call the API, and show the resulting state.
   const handleSubmit = async(event) => {
     event.preventDefault()
 
@@ -79,6 +81,7 @@ function LoginPage() {
     }
   }
   
+  // Reset transient messages when switching between login and registration.
   const switchMode = () => {
     if (loading) return
 
@@ -90,6 +93,7 @@ function LoginPage() {
   // Stagger the form on first load; after a mode switch it enters right away.
   const formClass = hasSwitched ? 'auth-form animate-element' : 'auth-form animate-element animate-delay-300'
 
+  // Render the animated authentication card and its conditional fields.
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="auth-heading">

@@ -1,4 +1,4 @@
-// Theme toggle for light / dark mode, keeps track of user's pref in local storage
+// Phase 1 theme toggle for light / dark mode and local preference persistence.
 
 const themeToggle = document.querySelector("#dark-mode-toggle");
 const savedTheme = localStorage.getItem("theme");

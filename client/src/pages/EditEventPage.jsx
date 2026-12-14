@@ -5,6 +5,7 @@ import EventFields from '../components/EventFields.jsx'
 import usePageTitle from '../hooks/usePageTitle.js'
 import { getEvent, updateEvent } from '../utils/api.js'
 
+// Load an existing event and submit edits through the protected API.
 function EditEventPage() {
   usePageTitle('Edit Event')
 

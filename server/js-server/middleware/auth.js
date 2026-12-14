@@ -1,5 +1,7 @@
+// Authentication middleware for protected API routes.
 const jwt = require("jsonwebtoken");
 
+// Verify the bearer token and attach the authenticated user to the request.
 function requireAuth(req, res, next) {
     const authorization = req.headers.authorization;
 
@@ -15,6 +17,7 @@ function requireAuth(req, res, next) {
         });
     }
 
+    // Remove the bearer scheme before passing the token to jsonwebtoken.
     const token = authorization.slice("Bearer ".length);
 
     try {
@@ -26,6 +29,7 @@ function requireAuth(req, res, next) {
             });
         }
 
+        // Route handlers use this identity to scope database queries by user.
         req.user = {
             userId: payload.userId,
             username: payload.username

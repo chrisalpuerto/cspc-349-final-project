@@ -1,3 +1,4 @@
+// Human-readable labels and display formatting for calendar events.
 export const eventTypes = {
   assignment: 'Assignment',
   exam: 'Exam',

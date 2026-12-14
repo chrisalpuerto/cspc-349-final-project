@@ -5,6 +5,7 @@ import { getSession, logout } from '../utils/api.js'
 
 const navClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')
 
+// Inline SVG icons keep the header controls lightweight and accessible.
 function SunIcon() {
   return (
     <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -30,6 +31,7 @@ function Header() {
 
   const session = getSession()
 
+  // Clear the session before returning the user to the login page.
   const handleLogout = () => {
     logout()
     navigate('/login', { replace: true})

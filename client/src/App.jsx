@@ -8,11 +8,13 @@ import LoginPage from './pages/LoginPage.jsx'
 import { getSession } from './utils/api.js'
 import './App.css'
 
+// Protect calendar and event pages while leaving home and login public.
 function ProtecetedRoute(){
   return getSession() ? <Outlet /> : <Navigate to = "/login" replace />
 }
 
 function App() {
+  // Define the shared layout and the application's page routes.
   return (
     <Routes>
       <Route element={<Layout />}>
