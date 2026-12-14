@@ -8,7 +8,6 @@ import { formatEventType, formatEventTime } from '../utils/eventFormat.js'
 
 const TOAST_DURATION_MS = 2600
 
-// display the current month and coordinate event loading, creation, and feedback.
 function CalendarPage() {
   usePageTitle('Calendar')
   const [currentDate, setCurrentDate] = useState(new Date())
@@ -26,6 +25,7 @@ function CalendarPage() {
   const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`
   const monthEvents = events.filter(event => event.date?.startsWith(monthPrefix + '-'))
 
+  // Calculates the days needed to fill the calendar grid.
   const firstDay = new Date(year, month, 1).getDay()
   const daysInMonth = new Date(year, month + 1, 0).getDate()
   const trailDays = 42 - firstDay - daysInMonth
@@ -35,6 +35,8 @@ function CalendarPage() {
     year: 'numeric'
   })
 
+
+  // Formats dates for API requests
   const formatDate = (day) => {
     return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
   }
@@ -45,6 +47,7 @@ function CalendarPage() {
   useEffect(() => {
     let cancelled = false
 
+    // Retrieves events from the database to the API
     const loadEvents = async () => {
       setLoading(true)
       setError('')
@@ -85,6 +88,7 @@ function CalendarPage() {
     }
   }, [startDate, endDate, refreshKey])
   
+  // Moves the calendar forward or backward by one month
   const changeMonth = (direction) => {
     setCurrentDate(previous => new Date(
         previous.getFullYear(),
@@ -96,6 +100,7 @@ function CalendarPage() {
 
   const today = new Date()
 
+  // Checks if the calendar cell is showing today's date
   const isToday = (day) => {
     return(
       day === today.getDate() &&
@@ -106,10 +111,12 @@ function CalendarPage() {
 
   useEffect(() => {
     if (!showToast) return undefined
+    // Hides the notification after a couple seconds.
     const timer = setTimeout(() => setShowToast(false), TOAST_DURATION_MS)
     return () => clearTimeout(timer)
   }, [showToast])
 
+  // Refreshes the calendar after an event is saved.
   const handleSave = () => {
     setIsAdding(false)
     setShowToast(true)

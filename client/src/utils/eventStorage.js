@@ -1,20 +1,19 @@
-// legacy local-storage event helpers retained for the Phase 1 client.
 const STORAGE_KEY = "studysync-events";
 
-// read and persist the event collection in the browser.
 export function getEvents(events){
     return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 }
 
+// Saves the event list to local storage.
 export function saveEvents(events){
     localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
 }
 
-// find, create, update, and remove local events by their generated ID.
 export function getEvent(id){
     return getEvents().find(event => event.id === id);
 }
 
+// Creates and saves a local event with a unique ID.
 export function addEvent(eventData){
     const events = getEvents();
 
@@ -30,6 +29,7 @@ export function addEvent(eventData){
     return newEvent;
 }
 
+// Updates an existing locally stored event.
 export function updateEvent(id, updatedData){
     const events = getEvents();
 
@@ -38,6 +38,7 @@ export function updateEvent(id, updatedData){
     saveEvents(updatedEvents);
 }
 
+// Removes an event from local storage.
 export function deleteEvent(id) {
     const events = getEvents();
 

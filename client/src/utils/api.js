@@ -2,6 +2,7 @@
 const API_URL = "/api";
 const SESSION_KEY = 'studysync-session'
 
+// Retrieves the current session and checks whether it has expired.
 export function getSession(){
     // expired or malformed sessions are cleared before they reach the UI.
     try{
@@ -22,6 +23,7 @@ export function getSession(){
     }
 }
 
+// Saves the user's login information and session expiration.
 export function saveSession(user, token) {
     const session = {
         user, token, expiresAt: Date.now() + 60 * 60 * 1000
@@ -31,10 +33,12 @@ export function saveSession(user, token) {
     return session
 }
 
+// Removes the curent session from browser storage.
 export function clearSession(){
     sessionStorage.removeItem(SESSION_KEY)
 }
 
+// Handles API requests, authentication and server responses.
 async function request(endpoint, method = "GET", data, requiresAuth = false){
     // build a consistent fetch request for public and authenticated endpoints.
     const options = {
@@ -84,35 +88,42 @@ async function request(endpoint, method = "GET", data, requiresAuth = false){
     return result;
 }
 
+// Checks whether the backend server is running.
 export function checkHealth(){
     return request("/health");
 }
 
+// Checks the backend's connection to the database.
 export function checkDatabase(){
     return request("/check-db")
 }
 
+// Authenticates the user and saves the returned session.
 export async function login(identifier, password){
     const result = await request('/auth/login', 'POST', { username: identifier, password })
     saveSession(result.user, result.token)
     return result.user
 }
 
+// Sends the new account information to the backend.
 export async function register(username, email, password){
     const result = await request('/auth/sign-up', 'POST', {username, email, password})
     return result.user
 }
 
+// Clears the user's current login session.
 export function logout() {
     clearSession()
 }
 
+// Retrieves the events within a specified date range.
 export async function getEvents(start, end){
     const params = new URLSearchParams({start, end});
     const result = await request(`/events?${params.toString()}`, 'GET', undefined, true)
     return result.events
 }
 
+// Retrieves an individual event using its ID.
 export async function getEvent(id){
     const result = await request(
         `/events/${encodeURIComponent(id)}`,
@@ -123,6 +134,7 @@ export async function getEvent(id){
     return result.event
 }
 
+// Sends a request to create a new event.
 export async function addEvent(eventData){
     const result = await request(
         '/events',
@@ -133,6 +145,7 @@ export async function addEvent(eventData){
     return result.event
 }
 
+// Sends updated event information to the backend.
 export async function updateEvent(id, eventData){
     const result = await request(
         `/events/${encodeURIComponent(id)}`,
@@ -143,6 +156,7 @@ export async function updateEvent(id, eventData){
     return result.event
 }
 
+// Sends a request to delete an existing event.
 export function deleteEvent(id){
     return request(`/events/${encodeURIComponent(id)}`, "DELETE", undefined, true);
 }
